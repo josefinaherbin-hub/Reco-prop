@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reco-Prop — Departamentos en CABA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --charcoal: #1a1916;
+    --dark: #2c2a27;
+    --gold: #b8975a;
+    --gold-light: #d4b47a;
+    --muted: #8a8680;
+    --border: #e2ddd6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--charcoal); overflow-x: hidden; }
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 4rem; background: rgba(250,248,244,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: all 0.3s; }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; letter-spacing: 0.18em; color: var(--charcoal); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2.4rem; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta { background: var(--charcoal); color: var(--cream) !important; padding: 0.6rem 1.4rem; border-radius: 2px; }
+  .nav-cta:hover { background: var(--gold); color: var(--charcoal) !important; }
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 6rem; position: relative; }
+  .hero-left::before { content: ''; position: absolute; top: 10%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(184,151,90,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.6rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 4.8rem); font-weight: 300; line-height: 1.12; color: var(--charcoal); margin-bottom: 1.6rem; animation: fadeUp 0.9s ease both; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 420px; margin-bottom: 2.8rem; animation: fadeUp 0.9s 0.15s ease both; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.9s 0.3s ease both; }
+  .btn-primary { background: var(--charcoal); color: var(--cream); padding: 0.9rem 2.2rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.25s; }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--charcoal); padding: 0.9rem 2.2rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--border); cursor: pointer; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.25s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 2.4rem; margin-top: 3.5rem; animation: fadeUp 0.9s 0.45s ease both; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--charcoal); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; margin-top: 0.1rem; }
+  .hero-right { position: relative; overflow: hidden; background: var(--charcoal); }
+  .hero-img-grid { display: grid; grid-template-rows: 1fr 1fr; height: 100%; gap: 3px; }
+  .hero-img { background-size: cover; background-position: center; transition: transform 6s ease; animation: zoomIn 8s ease forwards; }
+  .hero-img:nth-child(1) { background-image: linear-gradient(135deg, #2c2a27 0%, #1a1916 40%, #3d3830 100%); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 6rem; }
+  .hero-img:nth-child(2) { background-image: linear-gradient(135deg, #3d3830 0%, #2c2a27 60%, #1a1916 100%); display: flex; align-items: center; justify-content: center; }
+  .img-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: rgba(255,255,255,0.15); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; gap: 1rem; }
+  .img-placeholder svg { opacity: 0.2; }
+  .hero-badge { position: absolute; bottom: 2rem; left: 2rem; background: rgba(250,248,244,0.95); padding: 1rem 1.4rem; border-radius: 4px; backdrop-filter: blur(10px); display: flex; align-items: center; gap: 1rem; }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .badge-text { font-size: 0.8rem; color: var(--charcoal); font-weight: 500; }
+  .search-section { background: var(--cream); padding: 2.5rem 4rem; border-bottom: 1px solid var(--border); }
+  .search-bar { display: flex; gap: 0; max-width: 900px; margin: 0 auto; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .search-group { flex: 1; padding: 1rem 1.4rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+  .search-group label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.3rem; }
+  .search-group select, .search-group input { border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal); background: transparent; cursor: pointer; }
+  .search-group select option { color: var(--charcoal); }
+  .search-btn { background: var(--gold); border: none; padding: 0 2rem; color: white; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: background 0.2s; white-space: nowrap; }
+  .search-btn:hover { background: var(--charcoal); }
+  section { padding: 6rem 4rem; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 1rem; }
+  .section-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.8; max-width: 500px; }
+  .listings-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .tab { padding: 0.6rem 1.6rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: none; background: none; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .tab.active { color: var(--charcoal); border-bottom-color: var(--gold); }
+  .tab:hover { color: var(--charcoal); }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card { background: white; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .card-img { height: 220px; background: var(--charcoal); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .card-img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: transform 0.5s; }
+  .card:hover .card-img-inner { transform: scale(1.05); }
+  .card-badge { position: absolute; top: 1rem; left: 1rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; font-weight: 500; }
+  .badge-venta { background: var(--gold); color: white; }
+  .badge-alquiler { background: var(--charcoal); color: var(--cream); }
+  .badge-nuevo { background: #4caf82; color: white; }
+  .card-fav { position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px; border-radius: 50%; background: rgba(250,248,244,0.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all 0.2s; }
+  .card-fav:hover { background: white; transform: scale(1.1); }
+  .card-body { padding: 1.4rem; }
+  .card-location { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.8rem; }
+  .card-price { font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1rem; }
+  .card-price span { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+  .card-features { display: flex; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .feature { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); }
+  .card-img[data-num="1"] .card-img-inner { background: linear-gradient(135deg, #2c3e50, #3d5a6e); }
+  .card-img[data-num="2"] .card-img-inner { background: linear-gradient(135deg, #4a3728, #6e5040); }
+  .card-img[data-num="3"] .card-img-inner { background: linear-gradient(135deg, #2d4a3e, #3d6e55); }
+  .card-img[data-num="4"] .card-img-inner { background: linear-gradient(135deg, #3a2d4a, #5a4070); }
+  .card-img[data-num="5"] .card-img-inner { background: linear-gradient(135deg, #4a3a28, #7a5a3a); }
+  .card-img[data-num="6"] .card-img-inner { background: linear-gradient(135deg, #2a3a4a, #3a5a6a); }
+  .why-section { background: var(--charcoal); color: var(--cream); }
+  .why-section .section-title { color: var(--cream); }
+  .why-section .section-tag { color: var(--gold-light); }
+  .why-section .section-tag::before { background: var(--gold-light); }
+  .why-section .section-desc { color: rgba(245,240,232,0.6); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; align-items: center; }
+  .features-list { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+  .feature-item { display: flex; gap: 1.4rem; align-items: flex-start; }
+  .feature-icon { width: 44px; height: 44px; border: 1px solid rgba(184,151,90,0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; color: var(--gold); transition: all 0.3s; }
+  .feature-item:hover .feature-icon { background: var(--gold); border-color: var(--gold); }
+  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .feature-text { font-size: 0.85rem; color: rgba(245,240,232,0.55); line-height: 1.7; }
+  .big-number { font-family: 'Cormorant Garamond', serif; font-size: 9rem; font-weight: 300; color: rgba(184,151,90,0.12); line-height: 1; text-align: center; margin-bottom: 2rem; letter-spacing: -0.04em; }
+  .why-right { position: relative; }
+  .testimonial-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 2rem; margin-top: 2rem; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; line-height: 1.6; color: rgba(245,240,232,0.85); margin-bottom: 1.2rem; }
+  .testimonial-author { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em; }
+  .contact-section { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: span 2; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea { border: 1px solid var(--border); border-radius: 2px; padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal); background: white; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { grid-column: span 2; margin-top: 0.5rem; background: var(--charcoal); color: var(--cream); border: none; padding: 1rem 2rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: center; }
+  .form-submit:hover { background: var(--gold); transform: translateY(-2px); }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .info-icon { font-size: 1.2rem; color: var(--gold); margin-top: 0.1rem; }
+  .info-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .info-value { font-size: 0.95rem; color: var(--charcoal); margin-top: 0.2rem; }
+  footer { background: var(--charcoal); color: rgba(245,240,232,0.5); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--cream); letter-spacing: 0.18em; }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(245,240,232,0.4); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes zoomIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { height: 300px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 2rem; }
+    .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .search-section { padding: 2rem; }
+    .search-bar { flex-direction: column; }
+    .search-group { border-right: none; border-bottom: 1px solid var(--border); }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full, .form-submit { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="logo">RECO<span>-PROP</span></a>
+  <ul>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Consultar</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Inmobiliaria en Recoleta, CABA</div>
+    <h1>Tu próximo hogar,<br><em>perfectamente</em><br>elegido.</h1>
+    <p class="hero-desc">Departamentos en venta, alquiler y temporario. Te acompañamos en cada paso para encontrar el espacio que se adapta a tu vida.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('propiedades').scrollIntoView({behavior:'smooth'})">Ver propiedades</button>
+      <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Hablar con un asesor</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">240+</div><div class="stat-label">Propiedades</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Años de experiencia</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">Clientes satisfechos</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img">
+        <div class="img-placeholder">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+          <span>Departamento Premium</span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <div class="img-placeholder">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Vista al parque</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <div class="badge-text">Nuevas propiedades disponibles</div>
+    </div>
+  </div>
+</section>
+
+<div class="search-section">
+  <div class="search-bar">
+    <div class="search-group">
+      <label>Operación</label>
+      <select><option>Comprar</option><option>Alquilar</option><option>Temporario</option></select>
+    </div>
+    <div class="search-group">
+      <label>Ubicación</label>
+      <input type="text" placeholder="Barrio o zona...">
+    </div>
+    <div class="search-group">
+      <label>Tipo</label>
+      <select><option>Departamento</option><option>Loft</option><option>Monoambiente</option></select>
+    </div>
+    <div class="search-group">
+      <label>Precio máximo</label>
+      <select><option>Sin límite</option><option>USD 100.000</option><option>USD 200.000</option><option>USD 350.000</option></select>
+    </div>
+    <button class="search-btn">Buscar →</button>
+  </div>
+</div>
+
+<section id="propiedades" style="background: var(--warm-white);">
+  <div class="listings-header">
+    <div>
+      <div class="section-tag">Propiedades destacadas</div>
+      <h2 class="section-title">Oportunidades <em style="font-family:'Cormorant Garamond',serif;font-style:italic;">seleccionadas</em></h2>
+    </div>
+    <button class="btn-outline" style="white-space:nowrap">Ver todas →</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="filterCards('todos', this)">Todos</button>
+    <button class="tab" onclick="filterCards('venta', this)">En venta</button>
+    <button class="tab" onclick="filterCards('alquiler', this)">En alquiler</button>
+    <button class="tab" onclick="filterCards('temporario', this)">Temporario</button>
+    <button class="tab" onclick="filterCards('nuevo', this)">Nuevos</button>
+  </div>
+  <div class="cards-grid" id="cardsGrid">
+
+    <div class="card" data-tipo="venta">
+      <div class="card-img" data-num="1"><div class="card-img-inner"></div><span class="card-badge badge-venta">Venta</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Recoleta, CABA</div>
+        <div class="card-title">3 ambientes con balcón y piso de madera</div>
+        <div class="card-price">USD 148.000 <span>/ precio total</span></div>
+        <div class="card-features"><span class="feature">🛏 3 amb.</span><span class="feature">🚿 1 baño</span><span class="feature">📐 78 m²</span><span class="feature">🏢 Edificio clásico</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-tipo="alquiler">
+      <div class="card-img" data-num="2"><div class="card-img-inner"></div><span class="card-badge badge-alquiler">Alquiler</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Barrio Norte, CABA</div>
+        <div class="card-title">Monoambiente luminoso, a estrenar</div>
+        <div class="card-price">$380.000 <span>/ mes</span></div>
+        <div class="card-features"><span class="feature">🛏 1 amb.</span><span class="feature">🚿 1 baño</span><span class="feature">📐 36 m²</span><span class="feature">✨ A estrenar</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-tipo="nuevo venta">
+      <div class="card-img" data-num="3"><div class="card-img-inner"></div><span class="card-badge badge-nuevo">Nuevo</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Palermo, CABA</div>
+        <div class="card-title">4 ambientes con cochera y dependencia</div>
+        <div class="card-price">USD 235.000 <span>/ precio total</span></div>
+        <div class="card-features"><span class="feature">🛏 4 amb.</span><span class="feature">🚿 2 baños</span><span class="feature">📐 120 m²</span><span class="feature">🚗 Cochera</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-tipo="alquiler">
+      <div class="card-img" data-num="4"><div class="card-img-inner"></div><span class="card-badge badge-alquiler">Alquiler</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Recoleta, CABA</div>
+        <div class="card-title">2 ambientes con vista al parque</div>
+        <div class="card-price">$520.000 <span>/ mes</span></div>
+        <div class="card-features"><span class="feature">🛏 2 amb.</span><span class="feature">🚿 1 baño</span><span class="feature">📐 55 m²</span><span class="feature">🌳 Vista parque</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-tipo="venta">
+      <div class="card-img" data-num="5"><div class="card-img-inner"></div><span class="card-badge badge-venta">Venta</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Palermo Soho, CABA</div>
+        <div class="card-title">2 ambientes reciclado, planta baja con patio</div>
+        <div class="card-price">USD 89.000 <span>/ precio total</span></div>
+        <div class="card-features"><span class="feature">🛏 2 amb.</span><span class="feature">🚿 1 baño</span><span class="feature">📐 48 m²</span><span class="feature">🌿 Patio propio</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-tipo="nuevo temporario">
+      <div class="card-img" data-num="6"><div class="card-img-inner"></div><span class="card-badge badge-nuevo">Temporario</span><button class="card-fav">♡</button></div>
+      <div class="card-body">
+        <div class="card-location">📍 Barrio Norte, CABA</div>
+        <div class="card-title">Estudio equipado, ideal ejecutivos</div>
+        <div class="card-price">USD 850 <span>/ mes</span></div>
+        <div class="card-features"><span class="feature">🛏 1 amb.</span><span class="feature">🚿 1 baño</span><span class="feature">📐 40 m²</span><span class="feature">🛋 Amoblado</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="why-section" id="nosotros">
+  <div class="why-grid">
+    <div>
+      <div class="section-tag">Por qué elegirnos</div>
+      <h2 class="section-title">Experiencia que <em style="font-family:'Cormorant Garamond',serif;font-style:italic;">marca la diferencia</em></h2>
+      <p class="section-desc">Más de 12 años acompañando a personas y familias a encontrar su lugar ideal. Conocemos el mercado, y conocemos lo que necesitás.</p>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <div><div class="feature-title">Búsqueda personalizada</div><div class="feature-text">Analizamos tus necesidades y te presentamos solo las opciones que realmente se adaptan a tu perfil y presupuesto.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📋</div>
+          <div><div class="feature-title">Gestión legal completa</div><div class="feature-text">Nuestro equipo jurídico te acompaña en toda la documentación, contratos y escrituras sin complicaciones.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💬</div>
+          <div><div class="feature-title">Asesoramiento transparente</div><div class="feature-text">Sin letra chica ni sorpresas. Te explicamos cada paso del proceso con total claridad y honestidad.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="big-number">12</div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">"Encontré mi departamento en menos de un mes. Entendieron exactamente lo que buscaba desde el primer día."</div>
+        <div class="testimonial-author">— Martina G., cliente 2024</div>
+      </div>
+      <div class="testimonial-card" style="margin-top:1rem">
+        <div class="testimonial-text">"El proceso de compra fue mucho más simple de lo que esperaba. Los recomiendo sin dudarlo."</div>
+        <div class="testimonial-author">— Rodrigo V., cliente 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contacto">
+  <div>
+    <div class="section-tag">Contacto</div>
+    <h2 class="section-title">Hablemos de tu <em style="font-family:'Cormorant Garamond',serif;font-style:italic;">próximo hogar</em></h2>
+    <p class="section-desc">Un asesor te contactará en menos de 24 horas para escucharte y orientarte sin ningún compromiso.</p>
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div><div class="info-label">Teléfono</div><div class="info-value">+54 11 6045-2987</div></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div><div class="info-label">Email</div><div class="info-value">josefinaherbin@gmail.com</div></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div><div class="info-label">Oficina</div><div class="info-value">Recoleta, CABA</div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="form-grid">
+      <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+      <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+54 11 ..."></div>
+      <div class="form-group full">
+        <label>Me interesa</label>
+        <select>
+          <option>Comprar un departamento</option>
+          <option>Alquilar un departamento</option>
+          <option>Alquiler temporario</option>
+          <option>Vender mi propiedad</option>
+          <option>Información general</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>Mensaje (opcional)</label><textarea placeholder="Contanos qué estás buscando..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit()">Enviar consulta →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">RECO<span>-PROP</span></div>
+  <div class="footer-links">
+    <a href="#">Propiedades</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Contacto</a>
+    <a href="#">Política de privacidad</a>
+  </div>
+  <div class="footer-copy">© 2026 Reco-Prop Inmobiliaria</div>
+</footer>
+
+<script>
+  function filterCards(tipo, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      const cardTipo = card.dataset.tipo || '';
+      if (tipo === 'todos' || cardTipo.includes(tipo)) {
+        card.style.display = '';
+        card.style.animation = 'fadeUp 0.4s ease both';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+  document.querySelectorAll('.card-fav').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#e74c3c' : '';
+    });
+  });
+  function handleSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ ¡Consulta enviada! Te contactamos pronto.';
+    btn.style.background = '#4caf82';
+    setTimeout(() => {
+      btn.textContent = 'Enviar consulta →';
+      btn.style.background = '';
+    }, 4000);
+  }
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.08)' : '';
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = `fadeUp 0.6s ${i * 0.1}s ease both`;
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
